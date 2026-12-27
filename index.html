@@ -1,11 +1,84 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mapão 2KXX</title>
+  <link rel="stylesheet" href="styles/style.css">
+  <script src="js/menu.js" defer></script>
+  <script src="js/script.js" defer></script>
 </head>
-<body>
-    <h1>Xablau!</h1>
+<body data-pagina="mapao">
+  <header class="barra" id="barra"></header>
+  <main id="inicio" class="pagina" hidden>
+    <h1 id="inicio-titulo"></h1>
+    <p id="inicio-texto"></p>
+    <button type="button" id="primeiro-ano" class="primario">+ Criar meu primeiro ano</button>
+    <div id="cartoes" class="cartoes"></div>
+  </main>
+
+  <main id="mapao" class="mapao" hidden>
+    <div class="ferramentas">
+      <div class="troca-mes">
+        <button type="button" id="mes-anterior" aria-label="Mês anterior">‹</button>
+        <h1 id="nome-mes"></h1>
+        <button type="button" id="mes-seguinte" aria-label="Próximo mês">›</button>
+      </div>
+      <nav id="meses" class="meses" aria-label="Meses"></nav>
+      <div class="info-ano">
+        <span id="bissexto" class="selo"></span>
+        <button type="button" id="excluir-ano" class="discreto">Excluir ano</button>
+      </div>
+    </div>
+    <p id="campanha" class="campanha"></p>
+
+    <div class="semana" aria-hidden="true">
+      <span>Dom</span><span>Seg</span><span>Ter</span><span>Qua</span><span>Qui</span><span>Sex</span><span>Sáb</span>
+    </div>
+    <div id="dias" class="dias"></div>
+
+    <ul class="legenda">
+      <li><i class="cor letivo"></i>Letivo</li>
+      <li><i class="cor fim"></i>Fim de semana</li>
+      <li><i class="cor feriado"></i>Feriado / facultativo</li>
+      <li><i class="cor ferias"></i>Férias</li>
+      <li><i class="cor greve"></i>Greve</li>
+      <li class="separador">• Aviso</li>
+      <li>! Prova ou trabalho</li>
+      <li>★ Aniversário</li>
+      <li>○ Pouca relevância</li>
+      <li>◇ Outro</li>
+    </ul>
+  </main>
+
+  <dialog id="editor" aria-labelledby="editor-titulo">
+    <div class="editor-topo">
+      <h2 id="editor-titulo"></h2>
+      <button type="button" id="fechar" aria-label="Fechar">✕</button>
+    </div>
+
+    <label>Tipo do dia
+      <select id="tipo">
+        <option value="">Automático</option>
+        <option value="letivo">Dia letivo</option>
+        <option value="feriado">Feriado / ponto facultativo</option>
+        <option value="ferias">Férias</option>
+        <option value="greve">Greve</option>
+      </select>
+    </label>
+
+    <ul id="lista-notas" class="lista-notas"></ul>
+
+    <form id="nova-nota">
+      <label>Nova anotação
+        <textarea id="texto" rows="3" placeholder="Escreva aqui…"></textarea>
+      </label>
+      <div class="linha">
+        <select id="categoria" aria-label="Categoria"></select>
+        <label class="marcar"><input type="checkbox" id="repetir"> Repetir todo ano</label>
+        <button type="submit" class="primario">Adicionar</button>
+      </div>
+    </form>
+  </dialog>
 </body>
 </html>

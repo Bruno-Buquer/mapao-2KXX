@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Datas fixas — Mapão</title>
+  <link rel="stylesheet" href="../styles/style.css">
+  <script src="../js/menu.js" defer></script>
+  <script src="../js/datas-fixas.js" defer></script>
+</head>
+<body data-pagina="datas-fixas">
+  <header class="barra" id="barra"></header>
+  <main class="fixas">
+    <div class="fixas-topo">
+      <div>
+        <h1>Datas fixas</h1>
+        <p>Essas datas aparecem em todos os anos do Mapão.</p>
+      </div>
+      <button type="button" id="criar-data" class="primario">+ Criar data</button>
+    </div>
+    <p id="vazio" class="vazio-aviso" hidden>Nenhuma data fixa ainda.</p>
+    <div id="lista-datas"></div>
+  </main>
+
+  <dialog id="pop" aria-labelledby="pop-titulo">
+    <div class="editor-topo">
+      <h2 id="pop-titulo">Criar data</h2>
+      <button type="button" id="fechar" aria-label="Fechar">✕</button>
+    </div>
+    <form id="form-data">
+      <label>Tipo
+        <select id="tipo-data">
+          <option value="feriado">Feriado</option>
+          <option value="aniversario">Aniversário</option>
+          <option value="outro">Outro</option>
+        </select>
+      </label>
+      <label id="campo-rotulo" hidden>Qual é o tipo?
+        <input type="text" id="rotulo" maxlength="40">
+      </label>
+      <label>Descrição
+        <textarea id="descricao" rows="3" required></textarea>
+      </label>
+      <div class="dia-mes">
+        <label>Dia <select id="dia"></select></label>
+        <label>Mês <select id="mes"></select></label>
+      </div>
+      <p id="aviso-bissexto" class="vazio-aviso" hidden>29/02 só aparece em anos bissextos.</p>
+      <button type="submit" class="primario">Salvar</button>
+    </form>
+  </dialog>
+</body>
+</html>
